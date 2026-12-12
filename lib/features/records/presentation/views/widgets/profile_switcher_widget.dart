@@ -4,6 +4,7 @@ import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cu
 import 'package:curely/core/helpers/extensions.dart';
 import 'package:curely/core/repos/user_data_repo/user_data_repo.dart';
 import 'package:curely/core/services/get_it.dart';
+import 'package:curely/core/utils/info_box.dart';
 import 'package:curely/core/widgets/custom_loading_indicator.dart';
 import 'package:curely/features/records/presentation/views/widgets/profile_icon_and_name.dart';
 import 'package:curely/features/profile/presentation/cubits/manage_dependents_cubit/manage_dependents_cubit.dart';
@@ -27,13 +28,31 @@ class ProfileSwitcherWidget extends StatelessWidget {
           padding: const EdgeInsets.symmetric(
             horizontal: SpacingConstants.horizontalPadding,
           ),
-          child: Text(
-            context.tr("family_profiles"),
-            style: Theme.of(context).textTheme.titleSmall,
+          child: Row(
+            children: [
+              Text(
+                context.tr("family_profiles"),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const Spacer(),
+              IconButton(
+                onPressed: () {
+                  GoRouter.of(context).push(
+                    AppRoutesConstants.kManageDependentsView,
+                    extra: context.read<ManageDependentsCubit>(),
+                  );
+                },
+                icon: const Icon(Icons.arrow_forward_ios_rounded, size: 30),
+              ),
+            ],
           ),
         ),
-        8.verticalSpacing,
-        BlocBuilder<ManageDependentsCubit, ManageDependentsState>(
+        BlocConsumer<ManageDependentsCubit, ManageDependentsState>(
+          listener: (context, state) {
+            if (state is GetDependentsFailure) {
+              InfoBox.errorFloatingBox(context, state.errMessage);
+            }
+          },
           builder: (context, state) {
             List<Map<String, String>> profiles = [
               {'id': mainUser.uId, 'name': context.tr("me")},

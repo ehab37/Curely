@@ -3,6 +3,7 @@ import 'package:curely/core/entities/user_entity.dart';
 import 'package:curely/core/helpers/show_alert_dialog.dart';
 import 'package:curely/core/widgets/custom_alert_dialog.dart';
 import 'package:curely/core/widgets/custom_nav_bar.dart';
+import 'package:curely/features/profile/presentation/cubits/manage_dependents_cubit/manage_dependents_cubit.dart';
 import 'package:curely/features/profile/presentation/cubits/manage_profile_cubit/manage_profile_cubit.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +38,17 @@ class ProfileViewNavigators extends StatelessWidget {
             suffixIcon: Icons.arrow_forward_ios,
             onPressed: () {
               GoRouter.of(context).push(AppRoutesConstants.kLanguageView);
+            },
+          ),
+          CustomNavBar(
+            text: context.tr("manage_profiles"),
+            prefixIcon: FontAwesomeIcons.usersGear,
+            suffixIcon: Icons.arrow_forward_ios,
+            onPressed: () {
+              GoRouter.of(context).push(
+                AppRoutesConstants.kManageDependentsView,
+                extra: context.read<ManageDependentsCubit>(),
+              );
             },
           ),
           CustomNavBar(

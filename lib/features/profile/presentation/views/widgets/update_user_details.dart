@@ -122,7 +122,7 @@ class _UpdateUserDetailsState extends State<UpdateUserDetails> {
                     formKey.currentState!.save();
                     final updatedUser = widget.user
                       ..name = nameController.text
-                      ..blood = bloodController.text
+                      ..blood = bloodController.text.nullIfEmpty
                       ..height = int.tryParse(heightController.text)
                       ..weight = int.tryParse(weightController.text)
                       ..dateOfBirth = dateOfBirth.toString();

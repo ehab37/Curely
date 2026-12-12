@@ -1,3 +1,7 @@
+import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/services/get_it.dart';
+import 'package:curely/features/profile/domain/repos/dependents_repo.dart';
+import 'package:curely/features/profile/presentation/cubits/manage_dependents_cubit/manage_dependents_cubit.dart';
 import 'package:curely/features/records/presentation/views/my_records_view.dart';
 import 'package:curely/features/home/presentation/views/favorite_view.dart';
 import 'package:curely/features/home/presentation/views/home_view.dart';
@@ -6,6 +10,7 @@ import 'package:curely/features/home/presentation/views/widgets/custom_bottom_na
 import 'package:curely/features/profile/presentation/views/profile_view.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MainView extends StatefulWidget {
   const MainView({super.key});
@@ -20,23 +25,29 @@ class _MainViewState extends State<MainView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      bottomNavigationBar: CustomBottomNavBar(
-        bottomNavigationKey: _bottomNavigationKey,
-        onTap: (index) {
-          ScaffoldMessenger.of(context).clearSnackBars();
-          setState(() {
-            currentViewIndex = index;
-          });
-        },
+    return BlocProvider(
+      create: (context) => ManageDependentsCubit(
+        dependentsRepo: getIt<DependentsRepo>(),
+        activeProfileCubit: context.read<ActiveProfileCubit>(),
+      )..getDependents(),
+      child: Scaffold(
+        bottomNavigationBar: CustomBottomNavBar(
+          bottomNavigationKey: _bottomNavigationKey,
+          onTap: (index) {
+            ScaffoldMessenger.of(context).clearSnackBars();
+            setState(() {
+              currentViewIndex = index;
+            });
+          },
+        ),
+        body: [
+          HomeView(bottomNavigationKey: _bottomNavigationKey),
+          MyRecordsView(),
+          SearchView(),
+          FavoriteView(),
+          ProfileView(),
+        ][currentViewIndex],
       ),
-      body: [
-        HomeView(bottomNavigationKey: _bottomNavigationKey),
-        MyRecordsView(),
-        SearchView(),
-        FavoriteView(),
-        ProfileView(),
-      ][currentViewIndex],
     );
   }
 }
