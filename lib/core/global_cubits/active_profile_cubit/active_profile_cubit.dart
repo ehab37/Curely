@@ -9,39 +9,33 @@ part 'active_profile_state.dart';
 
 class ActiveProfileCubit extends Cubit<ActiveProfileState> {
   final UserDataRepo userDataRepo;
+  late String startupProfileId;
 
   ActiveProfileCubit({required this.userDataRepo})
-    : super(_getInitialState(userDataRepo));
+    : super(
+        ActiveProfileInitial(
+          profileId: userDataRepo.getUserDataLocally().uId,
+          profileName: userDataRepo.getUserDataLocally().name,
+        ),
+      ) {
+    startupProfileId = state.profileId;
+    _loadSavedProfile();
+  }
 
-  static ActiveProfileState _getInitialState(UserDataRepo userDataRepo) {
-    final owner = userDataRepo.getUserDataLocally();
+  Future<void> _loadSavedProfile() async {
     final cachedId = CacheHelper.getData(key: CacheConstants.activeProfileId);
     final cachedName = CacheHelper.getData(
       key: CacheConstants.activeProfileName,
     );
+    final owner = userDataRepo.getUserDataLocally();
 
     if (cachedId is String &&
         cachedName is String &&
         !cachedId.isNullOrEmpty &&
         !cachedName.isNullOrEmpty &&
-        cachedId != "false" &&
-        cachedName != "false") {
-      if (cachedId == owner.uId) {
-        return ActiveProfileInitial(
-          profileId: owner.uId,
-          profileName: owner.name,
-        );
-      } else {
-        return ActiveProfileChanged(
-          profileId: cachedId,
-          profileName: cachedName,
-        );
-      }
-    } else {
-      return ActiveProfileInitial(
-        profileId: owner.uId,
-        profileName: owner.name,
-      );
+        cachedId != owner.uId) {
+      startupProfileId = cachedId;
+      emit(ActiveProfileChanged(profileId: cachedId, profileName: cachedName));
     }
   }
 
@@ -69,6 +63,6 @@ class ActiveProfileCubit extends Cubit<ActiveProfileState> {
       key: CacheConstants.activeProfileName,
       value: owner.name,
     );
-    emit(ActiveProfileInitial(profileId: owner.uId, profileName: owner.name));
+    emit(ActiveProfileChanged(profileId: owner.uId, profileName: owner.name));
   }
 }
