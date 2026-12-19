@@ -1,4 +1,5 @@
 import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/repos/user_data_repo/user_data_repo.dart';
 import 'package:curely/core/services/get_it.dart';
 import 'package:curely/features/profile/domain/repos/dependents_repo.dart';
 import 'package:curely/features/profile/presentation/cubits/manage_dependents_cubit/manage_dependents_cubit.dart';
@@ -29,6 +30,7 @@ class _MainViewState extends State<MainView> {
       create: (context) => ManageDependentsCubit(
         dependentsRepo: getIt<DependentsRepo>(),
         activeProfileCubit: context.read<ActiveProfileCubit>(),
+        userDataRepo: getIt<UserDataRepo>(),
       )..getDependents(),
       child: Scaffold(
         bottomNavigationBar: CustomBottomNavBar(
