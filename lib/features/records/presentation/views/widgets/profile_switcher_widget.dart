@@ -32,7 +32,11 @@ class ProfileSwitcherWidget extends StatelessWidget {
           },
           builder: (context, state) {
             List<Map<String, String>> profiles = [
-              {'id': mainUser.uId, 'name': context.tr("me")},
+              {
+                'id': mainUser.uId,
+                'name': context.tr("me"),
+                'imageUrl': '${mainUser.imageUrl}',
+              },
             ];
 
             if (state is GetDependentsSuccess) {
@@ -75,6 +79,7 @@ class ProfileSwitcherWidget extends StatelessWidget {
                         child: ProfileIconAndName(
                           isActive: isActive,
                           profileName: profile['name']!,
+                          profileImage: profile['imageUrl'],
                         ),
                       ),
                       if (index == 0)
