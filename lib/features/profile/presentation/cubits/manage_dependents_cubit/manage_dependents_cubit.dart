@@ -1,4 +1,4 @@
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/features/profile/domain/entities/dependent_entity.dart';
 import 'package:curely/features/profile/domain/repos/dependents_repo.dart';
 import 'package:flutter/material.dart';
@@ -8,12 +8,12 @@ part 'manage_dependents_state.dart';
 
 class ManageDependentsCubit extends Cubit<ManageDependentsState> {
   final DependentsRepo dependentsRepo;
-  final ActiveProfileCubit activeProfileCubit;
+  final ActiveDependentCubit activeDependentCubit;
   List<DependentEntity> dependents = [];
 
   ManageDependentsCubit({
     required this.dependentsRepo,
-    required this.activeProfileCubit,
+    required this.activeDependentCubit,
   }) : super(ManageDependentsInitial());
 
   Future<void> getDependents() async {
@@ -21,8 +21,8 @@ class ManageDependentsCubit extends Cubit<ManageDependentsState> {
     var result = await dependentsRepo.getDependents();
     result.fold(
       (failure) {
-        if (!activeProfileCubit.isOwnerActive) {
-          activeProfileCubit.resetToOwner();
+        if (!activeDependentCubit.isOwnerActive) {
+          activeDependentCubit.resetToOwner();
         }
         emit(GetDependentsFailure(failure.errMessage));
       },
@@ -75,8 +75,8 @@ class ManageDependentsCubit extends Cubit<ManageDependentsState> {
         getDependents();
       },
       (success) {
-        if (activeProfileCubit.activeProfileId == dependent.docId) {
-          activeProfileCubit.resetToOwner();
+        if (activeDependentCubit.activeDependentId == dependent.docId) {
+          activeDependentCubit.resetToOwner();
         }
         emit(DeleteDependentSuccess());
         getDependents();

@@ -1,4 +1,4 @@
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/global_cubits/theme_cubit/theme_cubit.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/core/repos/images_repo/images_repo_impl.dart';
@@ -45,8 +45,8 @@ final getIt = GetIt.instance;
 void setupGetIt() {
   getIt.registerFactory<LanguageCubit>(() => LanguageCubit());
   getIt.registerFactory<ThemeCubit>(() => ThemeCubit());
-  getIt.registerLazySingleton<ActiveProfileCubit>(
-    () => ActiveProfileCubit(userDataRepo: getIt<UserDataRepo>()),
+  getIt.registerLazySingleton<ActiveDependentCubit>(
+    () => ActiveDependentCubit(userDataRepo: getIt<UserDataRepo>()),
   );
   getIt.registerLazySingleton<FirebaseAuthServices>(
     () => FirebaseAuthServices(),

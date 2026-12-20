@@ -26,16 +26,16 @@ class MedicineRepoImpl implements MedicineRepo {
   @override
   Future<Either<Failure, String>> addMedicine({
     required MedicineEntity medicine,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       String? docId = await databaseService.addData(
-        path: userDataRepo.getProfileRootPath(profileId),
+        path: userDataRepo.getDependentRootPath(dependentId),
         data: MedicineModel.fromEntity(medicine).toMap(),
-        docId: profileId,
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.medicinePath,
       );
       return Right(docId!);
@@ -52,7 +52,7 @@ class MedicineRepoImpl implements MedicineRepo {
   @override
   Future<Either<Failure, List<MedicineEntity>>> getMedicines({
     String? searchText,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
@@ -60,8 +60,8 @@ class MedicineRepoImpl implements MedicineRepo {
       }
       var data =
           await databaseService.getData(
-                path: userDataRepo.getProfileRootPath(profileId),
-                docId: profileId,
+                path: userDataRepo.getDependentRootPath(dependentId),
+                docId: dependentId,
                 subCollectionPath: DatabaseConstants.medicinePath,
               )
               as List<Map<String, dynamic>>;
@@ -87,7 +87,7 @@ class MedicineRepoImpl implements MedicineRepo {
 
   @override
   Future<Either<Failure, List<MedicineEntity>>> getReminderMedicines({
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
@@ -95,8 +95,8 @@ class MedicineRepoImpl implements MedicineRepo {
       }
       var data =
           await databaseService.getData(
-                path: userDataRepo.getProfileRootPath(profileId),
-                docId: profileId,
+                path: userDataRepo.getDependentRootPath(dependentId),
+                docId: dependentId,
                 subCollectionPath: DatabaseConstants.medicinePath,
                 query: {"field": "isReminderActive", "value": true},
               )
@@ -117,7 +117,7 @@ class MedicineRepoImpl implements MedicineRepo {
 
   @override
   Future<Either<Failure, List<MedicineEntity>>> getFavoriteMedicines({
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
@@ -125,8 +125,8 @@ class MedicineRepoImpl implements MedicineRepo {
       }
       var data =
           await databaseService.getData(
-                path: userDataRepo.getProfileRootPath(profileId),
-                docId: profileId,
+                path: userDataRepo.getDependentRootPath(dependentId),
+                docId: dependentId,
                 subCollectionPath: DatabaseConstants.medicinePath,
                 query: {"field": "isFavorite", "value": true},
               )
@@ -148,15 +148,15 @@ class MedicineRepoImpl implements MedicineRepo {
   @override
   Future<Either<Failure, void>> deleteMedicine({
     required MedicineEntity medicine,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.deleteData(
-        path: userDataRepo.getProfileRootPath(profileId),
-        docId: profileId,
+        path: userDataRepo.getDependentRootPath(dependentId),
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.medicinePath,
         subDocId: medicine.docId,
       );
@@ -174,15 +174,15 @@ class MedicineRepoImpl implements MedicineRepo {
   @override
   Future<Either<Failure, void>> updateMedicine({
     required MedicineEntity medicine,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.updateData(
-        path: userDataRepo.getProfileRootPath(profileId),
-        docId: profileId,
+        path: userDataRepo.getDependentRootPath(dependentId),
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.medicinePath,
         subDocId: medicine.docId,
         data: MedicineModel.fromEntity(medicine).toMap(),

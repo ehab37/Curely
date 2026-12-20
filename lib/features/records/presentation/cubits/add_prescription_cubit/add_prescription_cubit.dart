@@ -1,6 +1,6 @@
 import 'package:curely/core/constants/database_constants.dart';
 import 'package:curely/core/helpers/extensions.dart';
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/features/records/domain/entities/prescription_entity.dart';
 import 'package:curely/features/records/domain/repos/prescription_notification_repo.dart';
@@ -15,14 +15,14 @@ class AddPrescriptionCubit extends Cubit<AddPrescriptionState> {
     required this.imagesRepo,
     required this.prescriptionRepo,
     required this.prescriptionNotificationRepo,
-    required this.activeProfileCubit,
+    required this.activeDependentCubit,
   }) : super(AddPrescriptionInitial());
   final ImagesRepo imagesRepo;
   final PrescriptionRepo prescriptionRepo;
   final PrescriptionNotificationRepo prescriptionNotificationRepo;
-  final ActiveProfileCubit activeProfileCubit;
+  final ActiveDependentCubit activeDependentCubit;
 
-  String get profileId => activeProfileCubit.activeProfileId;
+  String get dependentId => activeDependentCubit.activeDependentId;
 
   DateTime? nextAppointmentDate;
 
@@ -48,7 +48,7 @@ class AddPrescriptionCubit extends Cubit<AddPrescriptionState> {
         prescription.imageUrls = urls;
         var result2 = await prescriptionRepo.addPrescription(
           prescription: prescription,
-          profileId: profileId,
+          dependentId: dependentId,
         );
         result2.fold(
           (failure) async {

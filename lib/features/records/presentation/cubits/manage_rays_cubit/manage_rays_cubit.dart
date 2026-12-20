@@ -1,5 +1,5 @@
 import 'package:curely/core/helpers/extensions.dart';
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/features/records/domain/entities/rays_entity.dart';
 import 'package:curely/features/records/domain/repos/rays_repo.dart';
@@ -12,13 +12,13 @@ class ManageRaysCubit extends Cubit<ManageRaysState> {
   ManageRaysCubit({
     required this.raysRepo,
     required this.imagesRepo,
-    required this.activeProfileCubit,
+    required this.activeDependentCubit,
   }) : super(ManageRaysInitial());
   final RaysRepo raysRepo;
   final ImagesRepo imagesRepo;
-  final ActiveProfileCubit activeProfileCubit;
+  final ActiveDependentCubit activeDependentCubit;
 
-  String get profileId => activeProfileCubit.activeProfileId;
+  String get dependentId => activeDependentCubit.activeDependentId;
 
   Future<void> getRays({
     String? searchText,
@@ -26,8 +26,11 @@ class ManageRaysCubit extends Cubit<ManageRaysState> {
   }) async {
     emit(ManageRaysLoading());
     var result = isFavoriteView
-        ? await raysRepo.getFavoriteRays(profileId: profileId)
-        : await raysRepo.getRays(searchText: searchText, profileId: profileId);
+        ? await raysRepo.getFavoriteRays(dependentId: dependentId)
+        : await raysRepo.getRays(
+            searchText: searchText,
+            dependentId: dependentId,
+          );
     result.fold(
       (failure) {
         emit(GetRaysFailure(failure.errMessage));
@@ -40,7 +43,10 @@ class ManageRaysCubit extends Cubit<ManageRaysState> {
 
   Future<void> updateRays({required RaysEntity rays}) async {
     emit(ManageRaysLoading());
-    var result = await raysRepo.updateRays(rays: rays, profileId: profileId);
+    var result = await raysRepo.updateRays(
+      rays: rays,
+      dependentId: dependentId,
+    );
     result.fold(
       (failure) {
         emit(UpdateRaysFailure(failure.errMessage));
@@ -55,7 +61,10 @@ class ManageRaysCubit extends Cubit<ManageRaysState> {
 
   Future<void> deleteRays({required RaysEntity rays}) async {
     emit(ManageRaysLoading());
-    var result = await raysRepo.deleteRays(rays: rays, profileId: profileId);
+    var result = await raysRepo.deleteRays(
+      rays: rays,
+      dependentId: dependentId,
+    );
     result.fold(
       (failure) {
         emit(DeleteRaysFailure(failure.errMessage));

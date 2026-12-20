@@ -17,5 +17,5 @@ abstract class UserDataRepo {
 
   Future<bool> checkIfDataExists({required String docId});
 
-  String getProfileRootPath(String profileId);
+  String getDependentRootPath(String dependentId);
 }

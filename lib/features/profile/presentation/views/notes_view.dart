@@ -1,5 +1,5 @@
 import 'package:curely/core/constants/spacing_constants.dart';
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/helpers/show_custom_bottom_sheet.dart';
 import 'package:curely/core/services/get_it.dart';
 import 'package:curely/core/widgets/build_custom_app_bar.dart';
@@ -22,7 +22,7 @@ class NotesView extends StatelessWidget {
     return BlocProvider(
       create: (context) => ManageNotesCubit(
         notesRepo: getIt<NotesRepo>(),
-        activeProfileCubit: getIt<ActiveProfileCubit>(),
+        activeDependentCubit: getIt<ActiveDependentCubit>(),
       )..getNotes(isFavoriteView: isFavoriteView),
       child: Builder(
         builder: (context) {

@@ -72,11 +72,11 @@ class UserDataRepoImpl implements UserDataRepo {
   }
 
   @override
-  String getProfileRootPath(String profileId) {
-    if (profileId == getUserDataLocally().uId) {
+  String getDependentRootPath(String dependentId) {
+    if (dependentId == getUserDataLocally().uId) {
       return DatabaseConstants.users;
     } else {
-      return '${DatabaseConstants.users}/${getUserDataLocally().uId}/dependents';
+      return '${DatabaseConstants.users}/${getUserDataLocally().uId}/${DatabaseConstants.dependents}';
     }
   }
 }

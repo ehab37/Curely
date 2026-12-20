@@ -1,5 +1,5 @@
 import 'package:curely/core/helpers/extensions.dart';
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/features/records/domain/entities/prescription_entity.dart';
 import 'package:curely/features/records/domain/repos/prescription_notification_repo.dart';
@@ -14,14 +14,14 @@ class ManagePrescriptionsCubit extends Cubit<ManagePrescriptionsState> {
     required this.prescriptionRepo,
     required this.prescriptionNotificationRepo,
     required this.imagesRepo,
-    required this.activeProfileCubit,
+    required this.activeDependentCubit,
   }) : super(ManagePrescriptionsInitial());
   final PrescriptionRepo prescriptionRepo;
   final PrescriptionNotificationRepo prescriptionNotificationRepo;
   final ImagesRepo imagesRepo;
-  final ActiveProfileCubit activeProfileCubit;
+  final ActiveDependentCubit activeDependentCubit;
 
-  String get profileId => activeProfileCubit.activeProfileId;
+  String get dependentId => activeDependentCubit.activeDependentId;
 
   Future<void> getPrescriptions({
     String? searchText,
@@ -29,10 +29,12 @@ class ManagePrescriptionsCubit extends Cubit<ManagePrescriptionsState> {
   }) async {
     emit(ManagePrescriptionsLoading());
     var result = isFavoriteView
-        ? await prescriptionRepo.getFavoritePrescriptions(profileId: profileId)
+        ? await prescriptionRepo.getFavoritePrescriptions(
+            dependentId: dependentId,
+          )
         : await prescriptionRepo.getPrescriptions(
             searchText: searchText,
-            profileId: profileId,
+            dependentId: dependentId,
           );
     result.fold(
       (failure) {
@@ -50,7 +52,7 @@ class ManagePrescriptionsCubit extends Cubit<ManagePrescriptionsState> {
     emit(ManagePrescriptionsLoading());
     var result = await prescriptionRepo.updatePrescription(
       prescription: prescription,
-      profileId: profileId,
+      dependentId: dependentId,
     );
     result.fold(
       (failure) {
@@ -77,7 +79,7 @@ class ManagePrescriptionsCubit extends Cubit<ManagePrescriptionsState> {
       (_) async {
         var result2 = await prescriptionRepo.deletePrescription(
           prescription: prescription,
-          profileId: profileId,
+          dependentId: dependentId,
         );
         result2.fold(
           (failure) {

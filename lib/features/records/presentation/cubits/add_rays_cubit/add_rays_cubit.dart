@@ -1,6 +1,6 @@
 import 'package:curely/core/constants/database_constants.dart';
 import 'package:curely/core/helpers/extensions.dart';
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/features/records/domain/entities/rays_entity.dart';
 import 'package:curely/features/records/domain/repos/rays_repo.dart';
@@ -13,13 +13,13 @@ class AddRaysCubit extends Cubit<AddRaysState> {
   AddRaysCubit({
     required this.imagesRepo,
     required this.raysRepo,
-    required this.activeProfileCubit,
+    required this.activeDependentCubit,
   }) : super(AddRaysInitial());
   final ImagesRepo imagesRepo;
   final RaysRepo raysRepo;
-  final ActiveProfileCubit activeProfileCubit;
+  final ActiveDependentCubit activeDependentCubit;
 
-  String get profileId => activeProfileCubit.activeProfileId;
+  String get dependentId => activeDependentCubit.activeDependentId;
 
   Future<void> addRays({required RaysEntity rays}) async {
     emit(AddRaysLoading());
@@ -33,7 +33,10 @@ class AddRaysCubit extends Cubit<AddRaysState> {
       },
       (urls) async {
         rays.imageUrls = urls;
-        var result2 = await raysRepo.addRays(rays: rays, profileId: profileId);
+        var result2 = await raysRepo.addRays(
+          rays: rays,
+          dependentId: dependentId,
+        );
         result2.fold(
           (failure) async {
             if (rays.imageUrls.isNotNullOrEmpty) {

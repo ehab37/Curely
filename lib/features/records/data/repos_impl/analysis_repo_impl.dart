@@ -26,16 +26,16 @@ class AnalysisRepoImpl implements AnalysisRepo {
   @override
   Future<Either<Failure, void>> addAnalysis({
     required AnalysisEntity analysis,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.addData(
-        path: userDataRepo.getProfileRootPath(profileId),
+        path: userDataRepo.getDependentRootPath(dependentId),
         data: AnalysisModel.fromEntity(analysis).toMap(),
-        docId: profileId,
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.analysisPath,
       );
       return const Right(null);
@@ -52,7 +52,7 @@ class AnalysisRepoImpl implements AnalysisRepo {
   @override
   Future<Either<Failure, List<AnalysisEntity>>> getAnalysis({
     String? searchText,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
@@ -60,8 +60,8 @@ class AnalysisRepoImpl implements AnalysisRepo {
       }
       var data =
           await databaseService.getData(
-                path: userDataRepo.getProfileRootPath(profileId),
-                docId: profileId,
+                path: userDataRepo.getDependentRootPath(dependentId),
+                docId: dependentId,
                 subCollectionPath: DatabaseConstants.analysisPath,
               )
               as List<Map<String, dynamic>>;
@@ -87,7 +87,7 @@ class AnalysisRepoImpl implements AnalysisRepo {
 
   @override
   Future<Either<Failure, List<AnalysisEntity>>> getFavoriteAnalysis({
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
@@ -95,8 +95,8 @@ class AnalysisRepoImpl implements AnalysisRepo {
       }
       var data =
           await databaseService.getData(
-                path: userDataRepo.getProfileRootPath(profileId),
-                docId: profileId,
+                path: userDataRepo.getDependentRootPath(dependentId),
+                docId: dependentId,
                 subCollectionPath: DatabaseConstants.analysisPath,
                 query: {"field": "isFavorite", "value": true},
               )
@@ -118,15 +118,15 @@ class AnalysisRepoImpl implements AnalysisRepo {
   @override
   Future<Either<Failure, void>> deleteAnalysis({
     required AnalysisEntity analysis,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.deleteData(
-        path: userDataRepo.getProfileRootPath(profileId),
-        docId: profileId,
+        path: userDataRepo.getDependentRootPath(dependentId),
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.analysisPath,
         subDocId: analysis.docId,
       );
@@ -144,15 +144,15 @@ class AnalysisRepoImpl implements AnalysisRepo {
   @override
   Future<Either<Failure, void>> updateAnalysis({
     required AnalysisEntity analysis,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.updateData(
-        path: userDataRepo.getProfileRootPath(profileId),
-        docId: profileId,
+        path: userDataRepo.getDependentRootPath(dependentId),
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.analysisPath,
         subDocId: analysis.docId,
         data: AnalysisModel.fromEntity(analysis).toMap(),

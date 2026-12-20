@@ -2,7 +2,7 @@ import 'package:curely/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'add_records_section.dart';
 import 'display_records_section.dart';
-import 'profile_switcher_widget.dart';
+import 'dependent_switcher_widget.dart';
 
 class MyRecordsViewBody extends StatelessWidget {
   const MyRecordsViewBody({super.key});
@@ -12,7 +12,7 @@ class MyRecordsViewBody extends StatelessWidget {
     return ListView(
       physics: const BouncingScrollPhysics(),
       children: [
-        ProfileSwitcherWidget(),
+        DependentSwitcherWidget(),
         12.verticalSpacing,
         DisplayRecordsSection(),
         16.verticalSpacing,

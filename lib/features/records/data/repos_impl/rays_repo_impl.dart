@@ -26,16 +26,16 @@ class RaysRepoImpl implements RaysRepo {
   @override
   Future<Either<Failure, void>> addRays({
     required RaysEntity rays,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.addData(
-        path: userDataRepo.getProfileRootPath(profileId),
+        path: userDataRepo.getDependentRootPath(dependentId),
         data: RaysModel.fromEntity(rays).toMap(),
-        docId: profileId,
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.raysPath,
       );
       return const Right(null);
@@ -52,7 +52,7 @@ class RaysRepoImpl implements RaysRepo {
   @override
   Future<Either<Failure, List<RaysEntity>>> getRays({
     String? searchText,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
@@ -60,8 +60,8 @@ class RaysRepoImpl implements RaysRepo {
       }
       var data =
           await databaseService.getData(
-                path: userDataRepo.getProfileRootPath(profileId),
-                docId: profileId,
+                path: userDataRepo.getDependentRootPath(dependentId),
+                docId: dependentId,
                 subCollectionPath: DatabaseConstants.raysPath,
               )
               as List<Map<String, dynamic>>;
@@ -87,7 +87,7 @@ class RaysRepoImpl implements RaysRepo {
 
   @override
   Future<Either<Failure, List<RaysEntity>>> getFavoriteRays({
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
@@ -95,8 +95,8 @@ class RaysRepoImpl implements RaysRepo {
       }
       var data =
           await databaseService.getData(
-                path: userDataRepo.getProfileRootPath(profileId),
-                docId: profileId,
+                path: userDataRepo.getDependentRootPath(dependentId),
+                docId: dependentId,
                 subCollectionPath: DatabaseConstants.raysPath,
                 query: {"field": "isFavorite", "value": true},
               )
@@ -119,15 +119,15 @@ class RaysRepoImpl implements RaysRepo {
   @override
   Future<Either<Failure, void>> deleteRays({
     required RaysEntity rays,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.deleteData(
-        path: userDataRepo.getProfileRootPath(profileId),
-        docId: profileId,
+        path: userDataRepo.getDependentRootPath(dependentId),
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.raysPath,
         subDocId: rays.docId,
       );
@@ -145,15 +145,15 @@ class RaysRepoImpl implements RaysRepo {
   @override
   Future<Either<Failure, void>> updateRays({
     required RaysEntity rays,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.updateData(
-        path: userDataRepo.getProfileRootPath(profileId),
-        docId: profileId,
+        path: userDataRepo.getDependentRootPath(dependentId),
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.raysPath,
         subDocId: rays.docId,
         data: RaysModel.fromEntity(rays).toMap(),

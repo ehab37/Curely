@@ -1,4 +1,4 @@
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/core/services/get_it.dart';
 import 'package:curely/core/widgets/custom_empty_widget.dart';
@@ -41,7 +41,7 @@ class SearchResult extends StatelessWidget {
                   medicineRepo: getIt<MedicineRepo>(),
                   medicineNotificationRepo: getIt<MedicineNotificationRepo>(),
                   imagesRepo: getIt<ImagesRepo>(),
-                  activeProfileCubit: getIt<ActiveProfileCubit>(),
+                  activeDependentCubit: getIt<ActiveDependentCubit>(),
                 )..getMedicines(searchText: searchText),
                 child: DisplayMedicinesViewBody(),
               );
@@ -52,7 +52,7 @@ class SearchResult extends StatelessWidget {
                   prescriptionNotificationRepo:
                       getIt<PrescriptionNotificationRepo>(),
                   imagesRepo: getIt<ImagesRepo>(),
-                  activeProfileCubit: getIt<ActiveProfileCubit>(),
+                  activeDependentCubit: getIt<ActiveDependentCubit>(),
                 )..getPrescriptions(searchText: searchText),
                 child: DisplayPrescriptionsViewBody(),
               );
@@ -61,7 +61,7 @@ class SearchResult extends StatelessWidget {
                 create: (context) => ManageRaysCubit(
                   raysRepo: getIt<RaysRepo>(),
                   imagesRepo: getIt<ImagesRepo>(),
-                  activeProfileCubit: getIt<ActiveProfileCubit>(),
+                  activeDependentCubit: getIt<ActiveDependentCubit>(),
                 )..getRays(searchText: searchText),
                 child: DisplayRaysViewBody(),
               );
@@ -70,7 +70,7 @@ class SearchResult extends StatelessWidget {
                 create: (context) => ManageAnalysisCubit(
                   analysisRepo: getIt<AnalysisRepo>(),
                   imagesRepo: getIt<ImagesRepo>(),
-                  activeProfileCubit: getIt<ActiveProfileCubit>(),
+                  activeDependentCubit: getIt<ActiveDependentCubit>(),
                 )..getAnalysis(searchText: searchText),
                 child: DisplayAnalysisViewBody(),
               );
@@ -78,7 +78,7 @@ class SearchResult extends StatelessWidget {
               return BlocProvider(
                 create: (context) => ManageNotesCubit(
                   notesRepo: getIt<NotesRepo>(),
-                  activeProfileCubit: getIt<ActiveProfileCubit>(),
+                  activeDependentCubit: getIt<ActiveDependentCubit>(),
                 )..getNotes(searchText: searchText),
                 child: NotesViewBody(),
               );

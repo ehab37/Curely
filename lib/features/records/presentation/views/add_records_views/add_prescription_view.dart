@@ -1,5 +1,5 @@
 import 'package:curely/core/constants/spacing_constants.dart';
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/utils/info_box.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/core/services/get_it.dart';
@@ -24,7 +24,7 @@ class AddPrescriptionView extends StatelessWidget {
         imagesRepo: getIt<ImagesRepo>(),
         prescriptionRepo: getIt<PrescriptionRepo>(),
         prescriptionNotificationRepo: getIt<PrescriptionNotificationRepo>(),
-        activeProfileCubit: getIt<ActiveProfileCubit>(),
+        activeDependentCubit: getIt<ActiveDependentCubit>(),
       ),
       child: PopScope(
         onPopInvokedWithResult: (didPop, result) =>

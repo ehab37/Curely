@@ -2,19 +2,19 @@ import 'package:curely/core/helpers/extensions.dart';
 import 'package:curely/core/widgets/image_input/profile_cached_image_widget.dart';
 import 'package:flutter/material.dart';
 
-class ProfileIconAndName extends StatelessWidget {
-  const ProfileIconAndName({
+class DependentIconAndName extends StatelessWidget {
+  const DependentIconAndName({
     super.key,
     required this.isActive,
-    required this.profileName,
+    required this.dependentName,
     this.isAddButton = false,
-    this.profileImage,
+    this.dependentImage,
   });
 
   final bool isActive;
-  final String profileName;
+  final String dependentName;
   final bool isAddButton;
-  final String? profileImage;
+  final String? dependentImage;
 
   @override
   Widget build(BuildContext context) {
@@ -48,19 +48,19 @@ class ProfileIconAndName extends StatelessWidget {
               ),
               child: isAddButton
                   ? Icon(Icons.add)
-                  : profileImage != null
+                  : dependentImage != null
                   ? ProfileCachedImageWidget(
-                      imageUrl: profileImage,
+                      imageUrl: dependentImage,
                       isProfile: false,
                     )
                   : Text(
-                      profileName[0].toUpperCase(),
+                      dependentName[0].toUpperCase(),
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
             ),
           ),
           2.verticalSpacing,
-          Text(profileName, style: Theme.of(context).textTheme.bodyMedium),
+          Text(dependentName, style: Theme.of(context).textTheme.bodyMedium),
         ],
       ),
     );

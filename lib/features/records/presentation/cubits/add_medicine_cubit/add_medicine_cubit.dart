@@ -1,5 +1,5 @@
 import 'package:curely/core/constants/database_constants.dart';
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/features/records/domain/entities/medicine_entity.dart';
 import 'package:curely/features/records/domain/repos/medicine_notification_repo.dart';
@@ -14,15 +14,15 @@ class AddMedicineCubit extends Cubit<AddMedicineState> {
     required this.imagesRepo,
     required this.medicineRepo,
     required this.medicineNotificationRepo,
-    required this.activeProfileCubit,
+    required this.activeDependentCubit,
   }) : super(AddMedicineInitial());
   final ImagesRepo imagesRepo;
   final MedicineRepo medicineRepo;
   final MedicineNotificationRepo medicineNotificationRepo;
-  final ActiveProfileCubit activeProfileCubit;
+  final ActiveDependentCubit activeDependentCubit;
   List<TimeOfDay> remindersList = [];
 
-  String get profileId => activeProfileCubit.activeProfileId;
+  String get dependentId => activeDependentCubit.activeDependentId;
 
   Future<void> addMedicine({required MedicineEntity medicine}) async {
     emit(AddMedicineLoading());
@@ -40,7 +40,7 @@ class AddMedicineCubit extends Cubit<AddMedicineState> {
           medicine.imageUrl = url;
           var result = await medicineRepo.addMedicine(
             medicine: medicine,
-            profileId: profileId,
+            dependentId: dependentId,
           );
           result.fold(
             (failure) async {
@@ -60,7 +60,7 @@ class AddMedicineCubit extends Cubit<AddMedicineState> {
     } else {
       var result = await medicineRepo.addMedicine(
         medicine: medicine,
-        profileId: profileId,
+        dependentId: dependentId,
       );
       result.fold(
         (failure) {

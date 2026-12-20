@@ -26,16 +26,16 @@ class NotesRepoImpl implements NotesRepo {
   @override
   Future<Either<Failure, void>> addNote({
     required NoteEntity note,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.addData(
-        path: userDataRepo.getProfileRootPath(profileId),
+        path: userDataRepo.getDependentRootPath(dependentId),
         data: NoteModel.fromEntity(note).toMap(),
-        docId: profileId,
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.notesPath,
       );
       return const Right(null);
@@ -52,7 +52,7 @@ class NotesRepoImpl implements NotesRepo {
   @override
   Future<Either<Failure, List<NoteEntity>>> getNotes({
     String? searchText,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
@@ -60,8 +60,8 @@ class NotesRepoImpl implements NotesRepo {
       }
       var data =
           await databaseService.getData(
-                path: userDataRepo.getProfileRootPath(profileId),
-                docId: profileId,
+                path: userDataRepo.getDependentRootPath(dependentId),
+                docId: dependentId,
                 subCollectionPath: DatabaseConstants.notesPath,
               )
               as List<Map<String, dynamic>>;
@@ -87,7 +87,7 @@ class NotesRepoImpl implements NotesRepo {
 
   @override
   Future<Either<Failure, List<NoteEntity>>> getFavoriteNotes({
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
@@ -95,8 +95,8 @@ class NotesRepoImpl implements NotesRepo {
       }
       var data =
           await databaseService.getData(
-                path: userDataRepo.getProfileRootPath(profileId),
-                docId: profileId,
+                path: userDataRepo.getDependentRootPath(dependentId),
+                docId: dependentId,
                 subCollectionPath: DatabaseConstants.notesPath,
                 query: {"field": "isFavorite", "value": true},
               )
@@ -118,15 +118,15 @@ class NotesRepoImpl implements NotesRepo {
   @override
   Future<Either<Failure, void>> deleteNote({
     required String docId,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.deleteData(
-        path: userDataRepo.getProfileRootPath(profileId),
-        docId: profileId,
+        path: userDataRepo.getDependentRootPath(dependentId),
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.notesPath,
         subDocId: docId,
       );
@@ -144,15 +144,15 @@ class NotesRepoImpl implements NotesRepo {
   @override
   Future<Either<Failure, void>> updateNote({
     required NoteEntity note,
-    required String profileId,
+    required String dependentId,
   }) async {
     try {
       if (!await networkManager.isInternetAvailable()) {
         throw CustomException(message: "no_internet_connection".tr());
       }
       await databaseService.updateData(
-        path: userDataRepo.getProfileRootPath(profileId),
-        docId: profileId,
+        path: userDataRepo.getDependentRootPath(dependentId),
+        docId: dependentId,
         subCollectionPath: DatabaseConstants.notesPath,
         subDocId: note.docId,
         data: NoteModel.fromEntity(note).toMap(),

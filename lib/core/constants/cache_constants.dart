@@ -5,6 +5,6 @@ class CacheConstants {
   static const String kIsOnBoardingViewSeen = "kIsOnBoardingViewSeen";
   static const String kIsArabic = "kIsArabic";
   static const String user = "user";
-  static const String activeProfileId = "activeProfileId";
-  static const String activeProfileName = "activeProfileName";
+  static const String activeDependentId = "activeDependentId";
+  static const String activeDependentName = "activeDependentName";
 }

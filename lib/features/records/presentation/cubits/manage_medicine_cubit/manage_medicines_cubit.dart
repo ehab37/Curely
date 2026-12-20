@@ -1,4 +1,4 @@
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/features/records/domain/entities/medicine_entity.dart';
 import 'package:curely/features/records/domain/repos/medicine_notification_repo.dart';
@@ -13,14 +13,14 @@ class ManageMedicinesCubit extends Cubit<ManageMedicinesState> {
     required this.medicineRepo,
     required this.medicineNotificationRepo,
     required this.imagesRepo,
-    required this.activeProfileCubit,
+    required this.activeDependentCubit,
   }) : super(ManageMedicinesInitial());
   final MedicineRepo medicineRepo;
   final MedicineNotificationRepo medicineNotificationRepo;
   final ImagesRepo imagesRepo;
-  final ActiveProfileCubit activeProfileCubit;
+  final ActiveDependentCubit activeDependentCubit;
 
-  String get profileId => activeProfileCubit.activeProfileId;
+  String get dependentId => activeDependentCubit.activeDependentId;
 
   Future<void> getMedicines({
     String? searchText,
@@ -29,12 +29,12 @@ class ManageMedicinesCubit extends Cubit<ManageMedicinesState> {
   }) async {
     emit(ManageMedicinesLoading());
     var result = isRemindersView
-        ? await medicineRepo.getReminderMedicines(profileId: profileId)
+        ? await medicineRepo.getReminderMedicines(dependentId: dependentId)
         : isFavoriteView
-        ? await medicineRepo.getFavoriteMedicines(profileId: profileId)
+        ? await medicineRepo.getFavoriteMedicines(dependentId: dependentId)
         : await medicineRepo.getMedicines(
             searchText: searchText,
-            profileId: profileId,
+            dependentId: dependentId,
           );
     result.fold(
       (failure) {
@@ -50,7 +50,7 @@ class ManageMedicinesCubit extends Cubit<ManageMedicinesState> {
     emit(ManageMedicinesLoading());
     var result = await medicineRepo.updateMedicine(
       medicine: medicine,
-      profileId: profileId,
+      dependentId: dependentId,
     );
     result.fold(
       (failure) {
@@ -76,7 +76,7 @@ class ManageMedicinesCubit extends Cubit<ManageMedicinesState> {
       (_) async {
         var result2 = await medicineRepo.deleteMedicine(
           medicine: medicine,
-          profileId: profileId,
+          dependentId: dependentId,
         );
         result2.fold(
           (failure) {

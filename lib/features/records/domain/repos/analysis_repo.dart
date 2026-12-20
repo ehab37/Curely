@@ -5,25 +5,25 @@ import 'package:dartz/dartz.dart';
 abstract class AnalysisRepo {
   Future<Either<Failure, void>> addAnalysis({
     required AnalysisEntity analysis,
-    required String profileId,
+    required String dependentId,
   });
 
   Future<Either<Failure, List<AnalysisEntity>>> getAnalysis({
     String? searchText,
-    required String profileId,
+    required String dependentId,
   });
 
   Future<Either<Failure, List<AnalysisEntity>>> getFavoriteAnalysis({
-    required String profileId,
+    required String dependentId,
   });
 
   Future<Either<Failure, void>> deleteAnalysis({
     required AnalysisEntity analysis,
-    required String profileId,
+    required String dependentId,
   });
 
   Future<Either<Failure, void>> updateAnalysis({
     required AnalysisEntity analysis,
-    required String profileId,
+    required String dependentId,
   });
 }

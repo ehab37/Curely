@@ -1,6 +1,6 @@
 import 'package:curely/core/constants/database_constants.dart';
 import 'package:curely/core/helpers/extensions.dart';
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/features/records/domain/entities/analysis_entity.dart';
 import 'package:curely/features/records/domain/repos/analysis_repo.dart';
@@ -13,13 +13,13 @@ class AddAnalysisCubit extends Cubit<AddAnalysisState> {
   AddAnalysisCubit({
     required this.imagesRepo,
     required this.analysisRepo,
-    required this.activeProfileCubit,
+    required this.activeDependentCubit,
   }) : super(AddAnalysisInitial());
   final ImagesRepo imagesRepo;
   final AnalysisRepo analysisRepo;
-  final ActiveProfileCubit activeProfileCubit;
+  final ActiveDependentCubit activeDependentCubit;
 
-  String get profileId => activeProfileCubit.activeProfileId;
+  String get dependentId => activeDependentCubit.activeDependentId;
 
   Future<void> addAnalysis({required AnalysisEntity analysis}) async {
     emit(AddAnalysisLoading());
@@ -36,7 +36,7 @@ class AddAnalysisCubit extends Cubit<AddAnalysisState> {
         analysis.imageUrls = urls;
         var result2 = await analysisRepo.addAnalysis(
           analysis: analysis,
-          profileId: profileId,
+          dependentId: dependentId,
         );
         result2.fold(
           (failure) async {

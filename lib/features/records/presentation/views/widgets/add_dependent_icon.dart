@@ -4,10 +4,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'profile_icon_and_name.dart';
+import 'dependent_icon_and_name.dart';
 
-class AddProfileWidget extends StatelessWidget {
-  const AddProfileWidget({super.key});
+class AddDependentIcon extends StatelessWidget {
+  const AddDependentIcon({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +18,9 @@ class AddProfileWidget extends StatelessWidget {
           extra: context.read<ManageDependentsCubit>(),
         );
       },
-      child: ProfileIconAndName(
+      child: DependentIconAndName(
         isActive: false,
-        profileName: context.tr("add_profile"),
+        dependentName: context.tr("add_profile"),
         isAddButton: true,
       ),
     );

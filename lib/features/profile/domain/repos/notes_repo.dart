@@ -5,25 +5,25 @@ import 'package:dartz/dartz.dart';
 abstract class NotesRepo {
   Future<Either<Failure, void>> addNote({
     required NoteEntity note,
-    required String profileId,
+    required String dependentId,
   });
 
   Future<Either<Failure, List<NoteEntity>>> getNotes({
     String? searchText,
-    required String profileId,
+    required String dependentId,
   });
 
   Future<Either<Failure, List<NoteEntity>>> getFavoriteNotes({
-    required String profileId,
+    required String dependentId,
   });
 
   Future<Either<Failure, void>> deleteNote({
     required String docId,
-    required String profileId,
+    required String dependentId,
   });
 
   Future<Either<Failure, void>> updateNote({
     required NoteEntity note,
-    required String profileId,
+    required String dependentId,
   });
 }

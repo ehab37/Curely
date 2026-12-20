@@ -1,5 +1,5 @@
 import 'package:curely/core/helpers/extensions.dart';
-import 'package:curely/core/global_cubits/active_profile_cubit/active_profile_cubit.dart';
+import 'package:curely/core/global_cubits/active_profile_cubit/active_dependent_cubit.dart';
 import 'package:curely/core/repos/images_repo/images_repo.dart';
 import 'package:curely/features/records/domain/entities/analysis_entity.dart';
 import 'package:curely/features/records/domain/repos/analysis_repo.dart';
@@ -12,13 +12,13 @@ class ManageAnalysisCubit extends Cubit<ManageAnalysisState> {
   ManageAnalysisCubit({
     required this.analysisRepo,
     required this.imagesRepo,
-    required this.activeProfileCubit,
+    required this.activeDependentCubit,
   }) : super(ManageAnalysisInitial());
   final AnalysisRepo analysisRepo;
   final ImagesRepo imagesRepo;
-  final ActiveProfileCubit activeProfileCubit;
+  final ActiveDependentCubit activeDependentCubit;
 
-  String get profileId => activeProfileCubit.activeProfileId;
+  String get dependentId => activeDependentCubit.activeDependentId;
 
   Future<void> getAnalysis({
     String? searchText,
@@ -26,10 +26,10 @@ class ManageAnalysisCubit extends Cubit<ManageAnalysisState> {
   }) async {
     emit(ManageAnalysisLoading());
     var result = isFavoriteView
-        ? await analysisRepo.getFavoriteAnalysis(profileId: profileId)
+        ? await analysisRepo.getFavoriteAnalysis(dependentId: dependentId)
         : await analysisRepo.getAnalysis(
             searchText: searchText,
-            profileId: profileId,
+            dependentId: dependentId,
           );
     result.fold(
       (failure) {
@@ -45,7 +45,7 @@ class ManageAnalysisCubit extends Cubit<ManageAnalysisState> {
     emit(ManageAnalysisLoading());
     var result = await analysisRepo.updateAnalysis(
       analysis: analysis,
-      profileId: profileId,
+      dependentId: dependentId,
     );
     result.fold(
       (failure) {
@@ -63,7 +63,7 @@ class ManageAnalysisCubit extends Cubit<ManageAnalysisState> {
     emit(ManageAnalysisLoading());
     var result = await analysisRepo.deleteAnalysis(
       analysis: analysis,
-      profileId: profileId,
+      dependentId: dependentId,
     );
     result.fold(
       (failure) {
